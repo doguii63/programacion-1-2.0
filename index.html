@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programación I — Final Teórico | UNLPam</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn" aria-label="Abrir menú">☰</button>
+  <div class="brand">
+    <span class="brand-logo">⌘</span>
+    <div>
+      <h1>Programación I — Final Teórico</h1>
+      <span class="brand-sub">FCEyN · UNLPam · Prof. Oscar Testa</span>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Buscar en todo el material… (ej: pivote, puntero, EOF)">
+      <span class="search-icon">🔍</span>
+    </div>
+    <button id="themeBtn" class="icon-btn" aria-label="Cambiar tema">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <div class="nav-section">
+      <p class="nav-title">Temas</p>
+      <ul id="navTopics"></ul>
+    </div>
+    <div class="nav-section">
+      <p class="nav-title">Práctica</p>
+      <ul>
+        <li><a href="#tarjetas">🃏 Tarjetas de memoria</a></li>
+        <li><a href="#cuestionario">📝 Cuestionario integral</a></li>
+        <li><a href="#orales">🎤 Banco de preguntas orales</a></li>
+      </ul>
+    </div>
+    <div class="progress-card">
+      <p class="nav-title">Tu progreso</p>
+      <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+      <p class="progress-text" id="progressText">0 de 0 tarjetas marcadas como “sé”</p>
+      <button id="resetProgress" class="mini-btn">Reiniciar progreso</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <h2>Centro de estudio para el final teórico</h2>
+      <p>Cada tema se explica de <strong>tres maneras</strong>: una explicación simple (para entender la idea), una técnica (con el lenguaje formal de la cátedra) y el correspondiente <strong>pseudocódigo</strong>. Todo está tomado de los TP de la cátedra y las diapositivas del resumen.</p>
+      <div class="hero-badges">
+        <span class="badge">8 temas</span>
+        <span class="badge">32 tarjetas</span>
+        <span class="badge">Cuestionario con 6 tipos de actividades</span>
+        <span class="badge">Banco de preguntas orales</span>
+      </div>
+    </section>
+
+    <div id="content"></div>
+
+    <section class="study-section" id="tarjetas">
+      <h2>🃏 Tarjetas de memoria</h2>
+      <p class="muted">Girá la tarjeta para ver la respuesta. Marcá <em>“sé”</em> o <em>“no sé”</em>: tu progreso se guarda automáticamente. Podés filtrar por tema.</p>
+      <div class="fc-controls">
+        <select id="fcFilter"></select>
+        <button id="fcShuffle" class="mini-btn">Mezclar</button>
+        <span id="fcCounter" class="muted"></span>
+      </div>
+      <div class="flashcard" id="flashcard" tabindex="0">
+        <div class="fc-inner">
+          <div class="fc-face fc-front"><span class="fc-label">Pregunta</span><p id="fcFront"></p></div>
+          <div class="fc-face fc-back"><span class="fc-label">Respuesta</span><p id="fcBack"></p></div>
+        </div>
+      </div>
+      <p class="fc-hint muted">Tocá la tarjeta o usá espacio para girarla · ← → para navegar</p>
+      <div class="fc-actions">
+        <button id="fcNo" class="btn btn-no">✗ No sé</button>
+        <button id="fcPrev" class="mini-btn">← Anterior</button>
+        <button id="fcFlip" class="btn">Girar</button>
+        <button id="fcNext" class="mini-btn">Siguiente →</button>
+        <button id="fcYes" class="btn btn-yes">✓ Sé</button>
+      </div>
+      <div class="fc-status" id="fcStatus"></div>
+    </section>
+
+    <section class="study-section" id="cuestionario">
+      <h2>📝 Cuestionario integral</h2>
+      <p class="muted">Mezcla de opción múltiple, verdadero/falso, unión (matching), completar, ordenar pasos y autoevaluación. Cada actividad trae su explicación al corregir.</p>
+      <div class="quiz-top">
+        <button id="quizStart" class="btn btn-primary">Comenzar cuestionario</button>
+        <div id="quizScore" class="quiz-score hidden"></div>
+      </div>
+      <div id="quizArea"></div>
+    </section>
+
+    <section class="study-section" id="orales">
+      <h2>🎤 Banco de preguntas orales</h2>
+      <p class="muted">Simulá el final: destapá una pregunta a la vez, respondé en voz alta y compará con los puntos que debería incluir tu respuesta.</p>
+      <div id="oralArea"></div>
+      <button id="oralBtn" class="btn btn-primary">Sacar otra pregunta</button>
+    </section>
+
+    <footer>
+      <p>Material de estudio basado en: TP1 Programación Modular · TP2 Estructuras Fundamentales de Datos · TP3 Tipos Dinámicos de Datos · TP4 Recursividad · TP5 Ordenación y Búsqueda · TP6 Archivos (UNLPam, Prof. Oscar Testa) · “4 Estructuras Enlazadas” (O. R. Bruno) · diapositivas de Estructuras Dinámicas y Algoritmos Voraces · enlaces de <em>resumen programacion 1</em> (Pitch).</p>
+      <p class="muted">Nota: las presentaciones de Pitch sólo exponen públicamente la diapositiva inicial; la teoría de cada mazo está cubierta con el material completo de los TP de la cátedra.</p>
+    </footer>
+  </main>
+</div>
+
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
